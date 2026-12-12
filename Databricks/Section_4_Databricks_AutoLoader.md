@@ -17,7 +17,7 @@ from pyspark.sql.functions import *
 df = spark.readStream.format("cloudFiles")\
     .option("cloudFiles.format","csv")\
         .option("cloudFiles.schemaLocation","path for checkpoint folder")\
-            .option("cloudFiles.schemaEvolutionMode","addNewColumns")\
+            .option("cloudFiles.schemaEvolutionMode","addNewColumns")\  # We have another mode also: rescue, failOnNewColumns
                 .load("path of raw file folder")
 
 -- Now we will write our files in bronze layer
